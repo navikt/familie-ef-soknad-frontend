@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router';
 import '@navikt/ds-css';
 import './index.css';
 import './søknader/overgangsstønad/Forside.css';
@@ -18,9 +18,14 @@ import React from 'react';
 import { SpråkProvider } from './context/SpråkContext';
 import ContextProviders from './context/ContextProviders';
 import { ScrollToTop } from './utils/visning';
+import Environment from './Environment';
 import SkolepengerApp from './søknader/skolepenger/SkolepengerApp';
 import { createRoot } from 'react-dom/client';
+import { init } from '@nais/apm';
 
+if (Environment().isApmEnabled) {
+  init({ app: 'familie-ef-soknad', namespace: 'teamfamilie', tracing: true });
+}
 const container = document.getElementById('root');
 if (container == null) {
   throw new Error('Mangler container for appen');

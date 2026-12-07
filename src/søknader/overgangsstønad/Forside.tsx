@@ -52,6 +52,7 @@ const Forside: React.FC = () => {
           <Heading level="1" size="xlarge">
             {hentTekst('banner.tittel.overgangsstønad', intl)}
           </Heading>
+
           {kanBrukeMellomlagretSøknad && mellomlagretOvergangsstønad ? (
             <FortsettSøknad
               intl={intl}

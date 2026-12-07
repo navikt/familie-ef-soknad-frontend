@@ -39,6 +39,7 @@ const Forside: React.FC<{ visningsnavn: string }> = ({ visningsnavn }) => {
           <Heading level="1" size="xlarge">
             {hentTekst('skjema.sidetittel', intl)}
           </Heading>
+
           <VStack gap={'space-40'}>
             <VStack gap={'space-12'}>
               <BodyShort>{hentTekst('forside.arbeidssøker.info', intl)}</BodyShort>
